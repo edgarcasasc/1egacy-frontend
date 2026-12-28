@@ -4,7 +4,7 @@
 
 <svelte:head>
     <title>Regalo ideal para el hombre que lo tiene todo | 1egacy</title>
-    <meta name="description" content="Regalo premium: historia familiar y escudo reinterpretado basado en investigación y diseño. Opciones digital o experiencia completa." />
+    <meta name="description" content="Descubre el significado de regalar una historia. Explora el origen de los apellidos, sus símbolos heráldicos y el arte de conservar un legado familiar." />
     <link rel="canonical" href="https://somos1egacy.com/regalo-ideal" />
 </svelte:head>
 
@@ -14,37 +14,37 @@
         <div class="hero-content-wrapper">
             <span class="badge">COLECCIÓN PRIVADA</span>
             <h1>Regalo ideal para el hombre que lo tiene todo</h1>
-            <h2>No le des cosas. <span class="text-gold">Regálale una historia que se hereda.</span></h2>
+            <h2>Regálale <span class="text-gold">una historia que creía olvidada.</span></h2>
             
             <p class="hero-text">
-                Una pieza de legado basada en investigación y diseño: su apellido, su historia y un símbolo listo para exhibirse y heredarse.
+                Hay algo que lleva consigo desde el día en que nació. Algo que heredó de sus padres y que guarda siglos de historia. <strong>Su apellido.</strong>
             </p>
 
             <div class="hero-actions">
-                <a href="/origins" class="boton-tarjeta boton-hero">Verificar apellido</a>
-                <a href="#compra" class="boton-tarjeta boton-secondary">Ver opciones de regalo</a>
+                <a href="/origins" class="boton-tarjeta boton-hero">DESCUBRIR SU APELLIDO</a>
+                <a href="#compra" class="boton-tarjeta boton-secondary">EXPLORAR LA COLECCIÓN</a>
             </div>
-            <p class="microcopy">Privado · Respuesta en 24–48 h hábiles</p>
+            <p class="microcopy">Un apellido. Una historia. Un legado.</p>
         </div>
     </section>
 
     <section class="content-section bg-darker">
         <div class="text-content">
-            <h3 class="section-label">LA CRISIS DEL REGALO PERFECTO</h3>
-            <h2 class="section-title">Sé exactamente en qué situación estás.</h2>
+            <h3 class="section-label">EL ARTE DE REGALAR</h3>
+            <h2 class="section-title">¿Recuerdas la última vez que lo sorprendiste?</h2>
             
             <p>
-                Se acerca la fecha y aparece la misma duda: él ya tiene lo material. Su armario está lleno, su oficina equipada.
+                Quizá ya le regalaste un reloj, una cartera, su perfume favorito o aquella botella que siempre quiso tener.
             </p>
             <p>
-                <strong>¿Qué le das a alguien que valora la excelencia pero ya posee "cosas"?</strong>
+                <strong>Pero ¿alguna vez le regalaste un pedazo de su historia?</strong>
             </p>
             <p>
-                Lo que falta casi siempre es otra cosa: identidad, raíces y una historia bien contada.
+                La historia de quienes llevaron su apellido mucho antes que él. De los lugares que habitaron, los caminos que recorrieron y las huellas que dejaron.
             </p>
 
             <blockquote class="quote-box">
-                "El hombre que 'tiene todo' suele valorar lo único que no se puede comprar en una tienda: su propia historia."
+                "Hay regalos que se abren una sola vez y se recuerdan toda la vida."
             </blockquote>
         </div>
     </section>
@@ -53,110 +53,112 @@
         <div class="split-layout">
             <div class="image-container">
                 <img src="/blueprint-generico.webp" alt="Regalo premium de legado: escudo heráldico enmarcado para oficina" />
-                <span class="caption">El arte de la pertenencia</span>
+                <span class="caption">El arte de la pertenencia.</span>
             </div>
             <div class="text-content left-align">
-                <h2 class="section-title">El regalo que no caduca</h2>
+                <h2 class="section-title">Un regalo que atraviesa el tiempo</h2>
                 <p>
-                    En <strong>1egacy</strong> convertimos apellido e historia familiar en una pieza que puede conservarse y compartirse. No es un souvenir: es una edición con criterio editorial y diseño premium.
+                    Imagina que abre su regalo y encuentra su apellido convertido en arte.
                 </p>
                 <p>
-                    Imagina la escena: Él abre el paquete. Espera otra botella de whisky. En su lugar, encuentra una obra de arte y una crónica que le dice de dónde viene.
+                    Lo observa en silencio. Reconoce esas letras que aprendió a escribir cuando era niño. Recuerda a su padre, a su abuelo y aquellas historias que escuchaba en las reuniones familiares.
                 </p>
                 
                 <div class="highlight-box">
-                    <p><em>"Tus ancestros dejaron huella. Tú eres la culminación de esa fuerza."</em></p>
+                    <p><em>Por un instante, vuelven a estar ahí.</em></p>
                 </div>
 
-                <p><strong>No le estás regalando un cuadro. Le estás regalando el orgullo de saber quién es.</strong></p>
+                <p><strong>Y entonces comienza a contar su propia historia.</strong></p>
             </div>
         </div>
     </section>
 
     <section class="content-section bg-darker">
         <div class="text-content">
-            <h2 class="section-title">Por qué 1egacy para este regalo</h2>
-            <p>Más que un objeto, es una investigación.</p>
+            <h2 class="section-title">La esencia de 1egacy</h2>
+            <p>Rescatamos historias del pasado para darles vida en el presente.</p>
         </div>
 
         <div class="features-grid">
             <div class="feature-card">
-                <div class="icon">📖</div> <h3>Investigación y curaduría manual</h3>
-                <p>Contrastamos fuentes disponibles y organizamos hallazgos con claridad. Te decimos qué es verificable y qué no.</p>
+                <div class="icon">📖</div>
+                <h3>Historia</h3>
+                <p>Exploramos el origen de los apellidos, los acontecimientos y los personajes que dejaron huella a través del tiempo.</p>
             </div>
             <div class="feature-card">
                 <div class="icon">🛡️</div>
-                <h3>Sin mitos</h3>
-                <p>Si existen variantes o no hay evidencia concluyente, lo indicamos con claridad. Honestidad editorial ante todo.</p>
+                <h3>Identidad</h3>
+                <p>Descubrimos el significado de los símbolos heráldicos y las historias que se esconden detrás de ellos.</p>
             </div>
             <div class="feature-card">
                 <div class="icon">🎨</div>
-                <h3>Diseño para exhibir</h3>
-                <p>Piezas elegantes, minimalistas y dignas de colgarse en la oficina de un CEO o en la sala de un patriarca.</p>
+                <h3>Arte</h3>
+                <p>Reinterpretamos la heráldica tradicional mediante el diseño contemporáneo, conservando la esencia de sus símbolos.</p>
             </div>
         </div>
     </section>
 
     <section id="compra" class="content-section">
         <div class="text-content">
-            <h2 class="section-title">Elige tu forma de regalar</h2>
-            <p>Las cosas se rompen. La tecnología pasa de moda. El legado permanece.</p>
+            <h2 class="section-title">Dos formas de conservar una historia</h2>
+            <p>La memoria también puede tomar forma.</p>
         </div>
 
         <div class="pricing-grid">
             <div class="producto-card">
                 <div class="card-content">
-                    <h3>Investigación Digital</h3>
-                    <p class="price">$MXN 4,500</p>
+                    <h3>Legado digital</h3>
+                    <p class="price">Una historia para descubrir</p>
+                    <p>Un recorrido por el pasado a través de la narrativa, el arte y la tecnología.</p>
                     <ul class="pricing-features">
-                        <li>Investigación base + resumen editorial</li>
-                        <li>Escudo / símbolo en alta resolución</li>
-                        <li>Entrega digital rápida</li>
+                        <li>Historia y origen del apellido</li>
+                        <li>Simbología heráldica</li>
+                        <li>Narrativa audiovisual</li>
                     </ul>
-                    <a href="/productos" class="boton-tarjeta">Elegir Digital</a>
+                    <a href="/origins" class="boton-tarjeta">EXPLORAR ORIGINS</a>
                 </div>
             </div>
 
             <div class="producto-card recommended">
-                <div class="badge-rec">RECOMENDADO</div>
                 <div class="card-content">
-                    <h3>La Experiencia Completa</h3>
-                    <p class="price">$MXN 9,800</p>
+                    <h3>Legado material</h3>
+                    <p class="price">Una historia para conservar</p>
+                    <p>La expresión artística de un apellido en piezas que pueden acompañar a distintas generaciones.</p>
                     <ul class="pricing-features">
-                        <li>Investigación profunda + crónica impresa</li>
-                        <li><strong>Impresión Fine Art enmarcada</strong> lista para colgar</li>
-                        <li>Entrega lista para regalo</li>
+                        <li>Arte heráldico contemporáneo</li>
+                        <li>Diseño y expresión material</li>
+                        <li>Piezas de colección</li>
                     </ul>
-                    <a href="/solicitar-consulta" class="boton-tarjeta">Regalar Experiencia</a>
-                    <p class="urgent">Cupos limitados por capacidad (sujeto a disponibilidad)</p>
+                    <a href="/productos" class="boton-tarjeta">VER COLECCIÓN</a>
                 </div>
             </div>
         </div>
 
         <div class="guarantee">
-            <p>🔒 <strong>Transparencia editorial:</strong> Si la evidencia no es suficiente para sostener una afirmación, te lo diremos y ajustaremos el entregable con honestidad.</p>
-            <p class="urgent">⚠️ Capacidad limitada por trabajo manual.</p>
+            <p><strong>Rigor histórico.</strong></p>
+            <p>Distinguimos los hechos documentados, las tradiciones y las leyendas que acompañan a cada apellido.</p>
+            <p>Cada apellido tiene una historia diferente. Cada historia merece ser contada.</p>
         </div>
     </section>
 
     <section class="content-section bg-darker">
         <div class="text-content">
-            <h2 class="section-title">Qué necesitamos de ti</h2>
-            <p>Apellido(s), lugares aproximados (país/estado), y cualquier dato o documento que quieras incluir (opcional).</p>
+            <h2 class="section-title">Todo comienza con un apellido</h2>
+            <p>El de tu padre, el de tu abuelo o el de esa persona a la que quieres sorprender.</p>
         </div>
 
         <div class="faq-mini">
             <details>
-                <summary>¿Cuánto tarda?</summary>
-                <p>Depende del alcance. Te damos un estimado al validar el caso.</p>
+                <summary>¿Qué puedo descubrir sobre un apellido?</summary>
+                <p>Su origen, significado, presencia histórica, personajes destacados y las tradiciones heráldicas asociadas a sus diferentes linajes.</p>
             </details>
             <details>
-                <summary>¿Se puede regalar?</summary>
-                <p>Sí: podemos incluir dedicatoria y formato listo para entrega.</p>
+                <summary>¿Todos los que compartimos un apellido tenemos el mismo origen?</summary>
+                <p>Un apellido puede surgir en distintos lugares y épocas. Compartirlo es un punto de partida para descubrir su historia, aunque el parentesco requiere investigación genealógica individual.</p>
             </details>
             <details>
-                <summary>¿Es confidencial?</summary>
-                <p>Sí. Usamos tu información solo para evaluar y producir tu pedido.</p>
+                <summary>¿Qué pasa si todavía no encuentro mi apellido?</summary>
+                <p>Nuestro archivo continúa creciendo con nuevas historias, personajes y símbolos por descubrir.</p>
             </details>
         </div>
     </section>

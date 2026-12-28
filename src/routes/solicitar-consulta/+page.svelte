@@ -1,12 +1,33 @@
 <script lang="ts">
     import { MetaTags } from 'svelte-meta-tags';
     import { fade } from 'svelte/transition';
+    import { onMount } from 'svelte';
+    import { trackEvent } from '$lib/utils/analytics';
 
     let isSubmitting = false;
     let submitStatus: 'success' | 'error' | null = null;
     let errorMessage = '';
     let feedbackElement: HTMLParagraphElement | null = null;
     let consultaFormElement: HTMLFormElement;
+
+    let interesPreseleccionado = '';
+    let leadFormStarted = false;
+
+    function trackLeadFormStart() {
+        if (!leadFormStarted) {
+            leadFormStarted = true;
+            trackEvent('lead_form_start', { source_section: 'ficha_linaje_form' });
+        }
+    }
+
+    onMount(() => {
+        // Pre-cargar pieza de interés si viene en los query params
+        const urlParams = new URLSearchParams(window.location.search);
+        const interesParam = urlParams.get('interes');
+        if (interesParam) {
+            interesPreseleccionado = interesParam;
+        }
+    });
 
     // --- LÓGICA DE VALIDACIÓN ---
     function showValidationMessages() {
@@ -23,8 +44,6 @@
                 if (!input.checkValidity()) {
                     if (input.validity.valueMissing) {
                         errorContainer.textContent = 'Este campo es necesario para continuar.';
-                    } else if (input.validity.tooShort) {
-                        errorContainer.textContent = `Por favor, comparte un poco más (mínimo ${input.minLength} caracteres).`;
                     } else if (input.validity.typeMismatch && input.type === 'email') {
                         errorContainer.textContent = 'Por favor, introduce un correo válido.';
                     } else {
@@ -60,9 +79,22 @@
         const formData = new FormData(consultaFormElement);
         const data = Object.fromEntries(formData.entries());
         
-        // Ajustamos el tipo según la selección del usuario o por defecto
-        const interes = data.interes ? ` (${data.interes})` : '';
-        const payload = { ...data, tipo: `Solicitud de Evaluación${interes}` };
+        // Mapeo seguro para compatibilidad absoluta con el backend (antiguo y nuevo esquema)
+        const payload = {
+            nombre: data.nombre,
+            email: data.email,
+            correo: data.email,
+            apellido: data.apellido_principal,
+            apellido_principal: data.apellido_principal,
+            origen_familiar: data.origen_familiar || '',
+            interes: data.interes,
+            contexto_familiar: data.contexto_familiar || '',
+            vision: data.contexto_familiar || 'No especificado',
+            tema_central: `${data.apellido_principal}${data.origen_familiar ? ` (${data.origen_familiar})` : ''}`,
+            motivo: interesPreseleccionado ? `Interés en: ${interesPreseleccionado}` : '',
+            pieza_interes: interesPreseleccionado || '',
+            tipo: `Ficha Inicial de Linaje` + (interesPreseleccionado ? ` (${interesPreseleccionado})` : '')
+        };
 
         try {
             const response = await fetch('https://api.somos1egacy.com/capture-consulta', {
@@ -80,7 +112,14 @@
             const result = await response.json();
             if (result.status === 'success') {
                 submitStatus = 'success';
+                // Enviar evento de éxito a GTM (conversión clave)
+                trackEvent('lead_form_submit', { 
+                    source_section: 'ficha_linaje_form', 
+                    status: 'success',
+                    apellido: String(data.apellido_principal || '') 
+                });
                 consultaFormElement.reset();
+                interesPreseleccionado = '';
             } else {
                 throw new Error(result.message || 'La respuesta del servidor no indicó éxito.');
             }
@@ -98,8 +137,8 @@
     }
 
     // --- Meta Tags ---
-    const pageTitle = "Solicitar Evaluación - Códice del Legado | 1egacy";
-    const pageDescription = "Solicita una evaluación para tu Códice. Revisamos tu caso y definimos el mejor camino para preservar tu historia.";
+    const pageTitle = "Historia familiar y proyectos de legado | 1egacy";
+    const pageDescription = "Explora el mundo de la historia familiar, la heráldica y el legado. Conoce nuestra filosofía y registra tu interés en futuros proyectos personalizados de 1egacy.";
     const canonicalUrl = "https://somos1egacy.com/solicitar-consulta";
 </script>
 
@@ -112,76 +151,85 @@
 <div class="consultation-page">
 
     <header class="consultation-header">
-        <h1>Solicita una evaluación para tu Códice</h1>
-        <p>Este es el primer paso para entender tu caso y proponerte el mejor camino (Códice, Origins o Producciones).</p>
-        <p>Revisamos tu información y, si hay encaje, coordinamos una videollamada breve para definir alcance y siguientes pasos.</p>
-        <p class="hero-micro">Privado · Sin compromiso · Respuesta en 24–48 h hábiles</p>
+        <h1>Toda historia comienza con una pregunta.</h1>
+        <p>¿De dónde venimos? ¿Quiénes llevaron nuestro apellido antes que nosotros? ¿Qué historias merecen sobrevivir al paso del tiempo?</p>
+        <p>En <strong>1egacy</strong> reunimos investigación histórica, narrativa y arte para dar vida a la memoria familiar y preservar aquello que merece ser recordado.</p>
+        <p class="hero-micro">Investigación · Identidad · Legado</p>
     </header>
 
     <section class="consultation-process">
-        <h3>Qué pasa después</h3>
+        <h3>Nuestra forma de trabajar</h3>
         <div class="process-steps">
-            <div class="step"><h4>1) Envías tu solicitud</h4><p>Compártenos el contexto y lo que quieres preservar.</p></div>
-            <div class="step"><h4>2) Revisamos y te contactamos</h4><p>Si tu caso es elegible, coordinamos una videollamada.</p></div>
-            <div class="step"><h4>3) Definimos alcance y propuesta</h4><p>Sales con claridad de entregables, tiempos y siguiente paso.</p></div>
+            <div class="step">
+                <h4>1) Descubrir</h4>
+                <p>Un apellido, una fotografía o un recuerdo pueden ser el comienzo de una historia extraordinaria.</p>
+            </div>
+            <div class="step">
+                <h4>2) Reconstruir</h4>
+                <p>Exploramos fuentes históricas, personajes, territorios y símbolos para comprender el pasado desde su contexto.</p>
+            </div>
+            <div class="step">
+                <h4>3) Preservar</h4>
+                <p>Damos forma a esas historias mediante experiencias digitales, expresiones artísticas y producciones audiovisuales.</p>
+            </div>
         </div>
     </section>
 
     <section class="consultation-form">
-        <h2 class="title-serif">Solicitud de evaluación</h2>
+        <h2 class="title-serif">Cuéntanos tu proyecto</h2>
+        <p>Cada historia es diferente. Queremos conocer qué te gustaría descubrir, preservar o transmitir a las próximas generaciones.</p>
+        <p><strong>Nuestros proyectos personalizados son servicios profesionales de pago.</strong> Actualmente, las investigaciones individuales se encuentran en pausa. Puedes registrar tu interés en futuras aperturas.</p>
 
         <form bind:this={consultaFormElement} on:submit|preventDefault={handleConsultaSubmit} novalidate>
             <div class="form-group">
                 <label for="nombre">Nombre(s)</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required aria-required="true">
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required aria-required="true" on:focus={trackLeadFormStart}>
                 <span class="error-message" aria-live="polite"></span> 
             </div>
             
             <div class="form-group">
-                <label for="apellido">Apellido(s)</label>
-                <input type="text" id="apellido" name="apellido" placeholder="Tus apellidos" required aria-required="true">
-                <span class="error-message" aria-live="polite"></span> 
-            </div>
-            
-            <div class="form-group">
-                <label for="email">Correo Electrónico de Contacto</label>
-                <input type="email" id="email" name="email" placeholder="tuemail@ejemplo.com" required aria-required="true">
-                <span class="error-message" aria-live="polite"></span> 
-            </div>
-            
-            <div class="form-group">
-                <label for="telefono">Teléfono (Opcional)</label>
-                <input type="tel" id="telefono" name="telefono" placeholder="WhatsApp (opcional)">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" required aria-required="true" on:focus={trackLeadFormStart}>
                 <span class="error-message" aria-live="polite"></span> 
             </div>
 
             <div class="form-group">
+                <label for="apellido-principal">Apellido principal o tema de interés</label>
+                <input type="text" id="apellido-principal" name="apellido_principal" placeholder="Ej. Garza en Nuevo León" required aria-required="true" on:focus={trackLeadFormStart}>
+                <span class="error-message" aria-live="polite"></span> 
+            </div>
+
+            <div class="form-group">
+                <label for="origen-familiar">País / ciudad de origen familiar (Opcional)</label>
+                <input type="text" id="origen-familiar" name="origen_familiar" placeholder="Ej. Monterrey, México / Asturias, España" on:focus={trackLeadFormStart}>
+                <span class="error-message" aria-live="polite"></span> 
+            </div>
+
+            {#if interesPreseleccionado}
+                <div class="form-group">
+                    <label for="pieza-interes">Pieza de interés</label>
+                    <input type="text" id="pieza-interes" name="pieza_interes" value={interesPreseleccionado} readonly on:focus={trackLeadFormStart}>
+                    <span class="error-message" aria-live="polite"></span>
+                </div>
+            {/if}
+            
+            <div class="form-group">
                 <label for="interes">¿Qué te interesa?</label>
-                <select id="interes" name="interes" required>
+                <select id="interes" name="interes" required on:change={trackLeadFormStart} on:focus={trackLeadFormStart}>
                     <option value="" disabled selected>Selecciona una opción</option>
-                    <option value="Códice del Legado">Códice del Legado</option>
-                    <option value="Investigación Origins">Investigación Origins</option>
-                    <option value="Producción Films">Producción Films</option>
-                    <option value="No estoy seguro">Aún no estoy seguro</option>
+                    <option value="Códice digital">Códice del Legado</option>
+                    <option value="Regalo familiar">Regalo familiar</option>
+                    <option value="Investigación">Investigación histórica y genealógica</option>
+                    <option value="Pieza física">Pieza física</option>
+                    <option value="Film">Producción audiovisual familiar</option>
+                    <option value="No estoy seguro">Aún estoy explorando las posibilidades</option>
                 </select>
                 <span class="error-message" aria-live="polite"></span>
             </div>
             
             <div class="form-group">
-                <label for="tema-central">Apellido principal o tema</label>
-                <input type="text" id="tema-central" name="tema_central" placeholder="Ej. Rodríguez (Asturias) / Historia familiar en Monterrey / Escudo y Códice" required aria-required="true" minlength="3">
-                <span class="error-message" aria-live="polite"></span> 
-            </div>
-            
-            <div class="form-group">
-                <label for="vision">Qué quieres preservar</label>
-                <textarea id="vision" name="vision" placeholder="Personas, lugares, fechas aproximadas y cualquier detalle importante." required aria-required="true" minlength="20"></textarea>
-                <span class="error-message" aria-live="polite"></span> 
-            </div>
-
-            <div class="form-group">
-                <label for="motivo">Para qué lo quieres</label>
-                <input type="text" id="motivo" name="motivo" placeholder="Ej. regalo familiar, preservar memoria, reunificación de ramas, archivo para hijos.">
+                <label for="contexto-familiar">¿Qué historia te gustaría preservar?</label>
+                <textarea id="contexto-familiar" name="contexto_familiar" placeholder="Cuéntanos sobre las personas, lugares, recuerdos o acontecimientos que consideras importantes." on:focus={trackLeadFormStart}></textarea>
                 <span class="error-message" aria-live="polite"></span> 
             </div>
 
@@ -189,9 +237,9 @@
                 <button type="submit" class="cta-button" class:loading={isSubmitting} disabled={isSubmitting}>
                     <span>
                         {#if isSubmitting}
-                            <div class="spinner"></div>
+                            <div class="spinner"></div>&nbsp;&nbsp;REGISTRANDO...
                         {:else}
-                            Enviar solicitud
+                            REGISTRAR MI INTERÉS
                         {/if}
                     </span>
                 </button>
@@ -199,12 +247,12 @@
         </form>
 
         {#if submitStatus === 'success'}
-            <p bind:this={feedbackElement} class="feedback success" transition:fade>¡Gracias! Hemos recibido tu solicitud. Nos pondremos en contacto pronto.</p>
+            <p bind:this={feedbackElement} class="feedback success" transition:fade><strong>Gracias por compartir tu historia.</strong><br>Tu interés ha quedado registrado. Mientras tanto, te invitamos a descubrir las historias que ya forman parte de nuestro archivo.<br><em>Porque algún día, nosotros también seremos los antepasados de alguien.</em></p>
         {:else if submitStatus === 'error'}
-            <p bind:this={feedbackElement} class="feedback error" transition:fade>Error al enviar: {errorMessage}. Por favor, intenta de nuevo o contáctanos directamente.</p>
+            <p bind:this={feedbackElement} class="feedback error" transition:fade>No hemos podido registrar tu interés en este momento. Por favor, inténtalo nuevamente más tarde.</p>
         {/if}
 
-        <p class="trust-microcopy">Tu información es privada. Solo se usa para evaluar tu caso y contactarte. No la compartimos con terceros.</p>
+        <p class="trust-microcopy">Tu registro no inicia una investigación ni constituye una contratación. La disponibilidad de los servicios podrá variar según la naturaleza de cada proyecto.</p>
     </section>
 
 </div>

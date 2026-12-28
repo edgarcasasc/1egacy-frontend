@@ -1,10 +1,11 @@
 <script>
     import { fade } from 'svelte/transition';
+    import { trackEvent } from '$lib/utils/analytics';
 </script>
 
 <svelte:head>
-    <title>El Códice del Legado | 1egacy</title>
-    <meta name="description" content="Un Códice familiar curado: investigación, narrativa y diseño en una edición lista para conservar y heredar." />
+    <title>El Códice del Legado | Historia y memoria familiar | 1egacy</title>
+    <meta name="description" content="Descubre el Códice del Legado de 1egacy. Un viaje por la historia de los apellidos, la heráldica, los orígenes y la memoria de quienes nos precedieron." />
     <link rel="canonical" href="https://somos1egacy.com/codice-del-legado" />
 </svelte:head>
 
@@ -15,123 +16,161 @@
         
         <div class="hero-content">
             <h1>El Códice del Legado</h1>
-            <h2>Un Códice familiar curado: investigación, narrativa y diseño en una edición lista para conservar y heredar.</h2>
+            <h2>Hubo un tiempo en que tus abuelos también fueron niños, tuvieron sueños y se preguntaron qué sería de su futuro. Hoy, parte de su historia continúa contigo.</h2>
             
-            <a href="/solicitar-consulta" class="cta-button">Solicitar evaluación</a>
-            <p class="hero-micro">Privado · 3–5 min · Te respondemos con el siguiente paso</p>
+            <a 
+                href="#descubrir-codice" 
+                class="cta-button"
+                on:click={() => trackEvent('cta_click', { cta_text: 'DESCUBRIR EL CÓDICE', source_section: 'hero' })}
+            >DESCUBRIR EL CÓDICE</a>
+            <p class="hero-micro">Memoria · Identidad · Permanencia</p>
         </div>
         
         <div class="scroll-down-arrow" aria-label="Ir a la siguiente sección"></div>
     </section>
 
     <section class="problem-section-futuristic" id="problem-section">
-        <h3>Las historias familiares se pierden cuando no quedan registradas.</h3>
+        <h3>¿Cuánto sabes realmente de tus bisabuelos?</h3>
         <p class="key-question-futuristicdos">
-            Un nombre olvidado, una fecha confusa, una rama que se rompe. La memoria es frágil si no tiene un soporte.
+            Quizá conoces sus nombres. Tal vez conservas alguna fotografía. Pero ¿sabes cómo se conocieron, qué soñaban o qué tuvieron que dejar atrás para comenzar una nueva vida?
         </p>
         <p class="key-question-futuristic">
-            El Códice existe para convertir memoria dispersa en un archivo claro, presentable y heredable.
+            Cada generación guarda historias que podrían desaparecer con ella.
+        </p>
+        <p class="key-question-futuristic">
+            <strong><em>Y algún día, alguien se preguntará lo mismo sobre ti.</em></strong>
         </p>
     </section>
 
-    <section class="solution-section-futuristic">
-        <h3 class="title-serif">Un archivo familiar curado.</h3>
+    <section class="solution-section-futuristic" id="descubrir-codice">
+        <h3 class="title-serif">Una historia escrita para el futuro.</h3>
         <div class="solution-content-futuristic">
             <div class="solution-image-futuristic">
                 <img src="/articulos/El-Cedice-del-Legado.webp" alt="El Códice del Legado edición física" loading="lazy">
             </div>
             <div class="solution-text-futuristic">
                 <p>
-                    El Códice del Legado no es un libro común. Es una edición diseñada para organizar tu historia.
+                    El Códice del Legado nace de una idea sencilla. Que las próximas generaciones puedan conocer a quienes hicieron posible su existencia.
                 </p>
                 <p>
-                    Reúne investigación, narrativa y diseño para que tu legado quede protegido en un formato físico y digital. Cada pieza se construye con criterio editorial y acabados de calidad de archivo, lista para ser descubierta por tus hijos y las generaciones futuras.
+                    Una experiencia editorial que reúne historia, memoria, arte y tecnología para explorar los orígenes de un apellido y conservar las historias que dan identidad a una familia.
+                </p>
+                <p>
+                    Un encuentro entre quienes estuvieron antes, quienes somos hoy y quienes todavía están por llegar.
                 </p>
             </div>
         </div>
     </section>
 
+    <section class="specs-section-futuristic">
+        <h2 class="title-serif" style="text-align: center; margin-bottom: 40px;">
+            Una historia, tres formas de trascender
+        </h2>
+
+        <ul class="features-grid">
+            <li>
+                <h4>El legado digital</h4>
+                <p>Recorrer los caminos de tus antepasados, descubrir lugares lejanos y explorar siglos de historia con la tecnología de nuestro tiempo.</p>
+            </li>
+
+            <li>
+                <h4>El legado material</h4>
+                <p>Abrir un libro, tocar sus páginas y contemplar un símbolo que algún día otras manos sostendrán.</p>
+            </li>
+
+            <li>
+                <h4>El legado audiovisual</h4>
+                <p>Volver a escuchar una voz, reconocer una sonrisa y revivir aquellos instantes que el tiempo amenaza con borrar.</p>
+            </li>
+        </ul>
+    </section>
+
     <section class="features-list-futuristic">
-        <h2 class="title-serif">Qué incluye</h2>
-        <p>Estructuramos tu historia en seis pilares fundamentales:</p>
+        <h2 class="title-serif">Las páginas de nuestro pasado</h2>
+        <p>Cada historia puede descubrirse desde diferentes perspectivas.</p>
         
         <ul class="features-grid">
             <li>
-                <h4>Narrativa del linaje</h4>
-                <p>Una historia escrita y estructurada con los hallazgos disponibles.</p>
+                <h4>El origen</h4>
+                <p>El nacimiento de un apellido, su significado y el mundo en el que apareció por primera vez.</p>
             </li>
             <li>
-                <h4>Mapa y rutas familiares</h4>
-                <p>Mapas y contexto de migraciones cuando se puede documentar.</p>
+                <h4>Los caminos</h4>
+                <p>Los territorios, las migraciones y los acontecimientos que llevaron los apellidos a nuevas tierras.</p>
             </li>
             <li>
-                <h4>Heráldica reinterpretada</h4>
-                <p>Investigación y reinterpretación visual del escudo asociado al linaje (cuando aplica).</p>
+                <h4>Los símbolos</h4>
+                <p>El significado de las figuras, colores y elementos que forman parte de la tradición heráldica.</p>
             </li>
             <li>
-                <h4>Árbol genealógico</h4>
-                <p>Árbol visual con las ramas y relaciones que se puedan validar.</p>
+                <h4>Los protagonistas</h4>
+                <p>Las personas cuyas decisiones, acciones y circunstancias dejaron una huella en la historia.</p>
             </li>
             <li>
-                <h4>Edición y materiales</h4>
-                <p>Diseño editorial y acabados pensados para conservarse.</p>
+                <h4>La memoria</h4>
+                <p>Fotografías, documentos y relatos que conservan pequeños fragmentos de otras épocas.</p>
             </li>
              <li>
-                 <h4>Entrega</h4>
-                 <p>Entrega cuidada y lista para guardar o regalar.</p>
+                 <h4>El legado</h4>
+                 <p>Aquello que elegimos transmitir y que algún día formará parte de la historia de quienes nos sucedan.</p>
              </li>
         </ul>
-        <p class="section-note">Nota: el alcance final depende de la información disponible y lo que la familia pueda aportar.</p>
+        <p class="section-note">Cada historia es única. Las fuentes disponibles determinan qué podemos conocer y qué permanece como un misterio.</p>
     </section>
 
     <section class="process-list-futuristic">
-        <h2 class="title-serif">Cómo trabajamos</h2>
-        <p>Crear un legado es un proceso colaborativo y ordenado.</p>
+        <h2 class="title-serif">Un viaje a través del tiempo</h2>
+        <p>Toda gran historia comienza con la curiosidad de alguien dispuesto a descubrirla.</p>
         
         <ol class="process-timeline">
             <li>
-                <h4>1. Evaluación inicial</h4>
-                <p>Definimos objetivo, alcance y qué materiales existen (fotos, actas, relatos).</p>
+                <h4>1. La pregunta</h4>
+                <p>¿De dónde viene mi apellido? ¿Quiénes lo llevaron antes que yo? ¿Qué historias permanecen ocultas en el tiempo?</p>
             </li>
             <li>
-                <h4>2. Investigación y curaduría</h4>
-                <p>Buscamos fuentes y organizamos los hallazgos con criterio editorial.</p>
+                <h4>2. Las huellas</h4>
+                <p>Un registro antiguo, una carta, un mapa o una fotografía pueden abrir una ventana hacia un mundo que creíamos perdido.</p>
             </li>
             <li>
-                <h4>3. Diseño y producción</h4>
-                <p>Diseño editorial, arte heráldico (si aplica) y preparación de entregables.</p>
+                <h4>3. El relato</h4>
+                <p>Los nombres y las fechas adquieren significado cuando descubrimos las circunstancias, los desafíos y las decisiones de quienes los protagonizaron.</p>
             </li>
             <li>
-                <h4>4. Entrega</h4>
-                <p>Recibes tu Códice y una guía para conservarlo y compartirlo.</p>
+                <h4>4. La trascendencia</h4>
+                <p>Una historia permanece viva cada vez que alguien decide contarla de nuevo.</p>
             </li>
         </ol>
-        <p class="section-note">Requisitos típicos: apellido(s), lugares aproximados y cualquier documento/foto que quieras incluir.</p>
+        <p class="section-note">El pasado nos ayuda a comprender quiénes somos. El presente nos permite decidir qué historia dejaremos.</p>
     </section>
 
     <section class="testimonials-futuristic">
-        <h2 class="title-serif">Lo que dicen las familias</h2>
+        <h2 class="title-serif">El valor de recordar</h2>
         <div class="testimonial-item">
             <blockquote>
-                <p>"Ver la historia de mi padre, encuadernada de esa manera... hubo lágrimas. Es algo que mis hijos ahora conocen."</p>
+                <p>"La última persona que recuerda la voz de tu bisabuelo guarda algo que ninguna fotografía podrá devolverte."</p>
             </blockquote>
-            <footer> Mariana V. <span>Cliente</span> </footer>
+            <footer> La memoria <span>1egacy</span> </footer>
         </div>
         <div class="testimonial-item">
             <blockquote>
-                <p>"Como profesional, valoro la precisión. No inventaron nada, organizaron lo que teníamos y le dieron el valor que merecía."</p>
+                <p>"Quizá hoy estés viviendo uno de esos momentos que tus nietos desearán conocer algún día."</p>
             </blockquote>
-            <footer> Ricardo E. <span>Cliente</span> </footer>
+            <footer> El legado <span>1egacy</span> </footer>
         </div>
     </section>
 
     <section class="final-cta-futuristic" id="solicitar-consulta">
-        <h2 class="title-serif">Tu historia merece un archivo a la altura.</h2>
+        <h2 class="title-serif">Algún día, tú también serás un antepasado.</h2>
+        <p><strong>¿Qué te gustaría que supieran de ti?</strong></p>
         <p>
-            Un Códice es una comisión familiar: definimos alcance, fuentes y entregables antes de iniciar. Si tu caso es elegible, te compartimos propuesta y siguientes pasos.
+            En 1egacy creemos que toda generación merece la oportunidad de conocer las historias que la precedieron y preservar aquellas que está escribiendo.
         </p>
-        <a href="/solicitar-consulta" class="cta-button">Solicitar evaluación para mi Códice</a>
-        <p class="cta-micro">Privado · Sin compromiso · Respuesta por correo</p>
+        <a 
+            href="/solicitar-consulta?interes=Códice%20digital" 
+            class="cta-button"
+            on:click={() => trackEvent('cta_click', { cta_text: 'REGISTRAR MI INTERÉS', source_section: 'final_cta' })}
+        >REGISTRAR MI INTERÉS</a>
+        <p class="cta-micro">El Códice personalizado es un proyecto editorial de pago. Actualmente, las investigaciones individuales se encuentran en pausa.</p>
     </section>
 
 </div>
